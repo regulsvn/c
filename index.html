@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reguls - VN</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ---------------------- Nền vũ trụ ---------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: black;
+    height: 100vh;
+    position: relative;
+}
+.nebula-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('181365.jpg') no-repeat center center/cover;
+    z-index: -3;
+    animation: moveNebula 100s linear infinite;
+    opacity:0.5;
+}
+
+@keyframes moveNebula {
+    0%{background-position:0% 0%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 0%;}
+}
+
+/* ---------------------- Avatar ---------------------- */
+.avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-top: 50px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 25px #fff;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+.avatar:hover {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 0 50px #fff;
+}
+
+/* ---------------------- Chữ 7 màu ---------------------- */
+@keyframes rainbow {0%{color:#ff0000;}14%{color:#ff7f00;}28%{color:#ffff00;}42%{color:#00ff00;}57%{color:#0000ff;}71%{color:#4b0082;}85%{color:#8b00ff;}100%{color:#ff0000;}}
+h1 {
+    margin-top: 20px;
+    font-size: 3.5em;
+    text-shadow: 0 0 15px rgba(255,255,255,0.9);
+    animation: rainbow 3s linear infinite;
+}
+
+/* ---------------------- Slogan ---------------------- */
+p.slogan {
+    font-size: 1.4em;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    margin-bottom: 40px;
+}
+
+/* ---------------------- Links mạng xã hội ---------------------- */
+.links a {
+    display:block;
+    margin: 15px auto;
+    padding:15px 30px;
+    width:250px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    border-radius:30px;
+    background: linear-gradient(45deg,#ff6f61,#ff9472,#6fc1ff,#ff6fc1);
+    background-size:400% 400%;
+    animation: gradientBG 6s ease infinite;
+    transition:0.4s;
+}
+.links a i {display:inline-block;margin-right:10px; transition: transform 0.3s;}
+.links a:hover {transform:translateY(-6px);}
+.links a:hover i {transform:rotate(-20deg) scale(1.3);}
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* ---------------------- Footer ---------------------- */
+.footer-text {
+    margin:40px 0 60px 0;
+    font-size:1.2em;
+    text-shadow:1px 1px 3px rgba(0,0,0,0.7);
+}
+
+/* ---------------------- Popup Email ---------------------- */
+.subscribe-popup {
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background: rgba(0,0,0,0.9);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    z-index:1000;
+    color:white;
+}
+.subscribe-popup input[type="email"] {padding:10px; width:250px; border-radius:20px; border:1px solid #ccc;}
+.subscribe-popup button {padding:10px 20px; border:none; border-radius:20px; background:#ff6f61; color:white; cursor:pointer; margin-left:10px;}
+.subscribe-popup button:hover {background:#ff4a3d;}
+.close-btn {position:absolute; top:10px; right:15px; cursor:pointer; font-size:1.2em;}
+
+/* ---------------------- Nút nhạc icon ---------------------- */
+#musicBtn {
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#050406;
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:50%;
+    cursor:pointer;
+    z-index:1000;
+    font-size:1.3em;
+}
+#musicBtn:hover {background:#12100f; transform:scale(1.1); transition:0.3s;}
+
+/* ---------------------- Sao rơi ---------------------- */
+.star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: starFall linear infinite;
+}
+@keyframes starFall {0%{transform:translateY(0);}100%{transform:translateY(110vh);}}
+
+/* ---------------------- Sao băng ---------------------- */
+.shootingStar {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.9;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 6px white;
+    animation: shoot 1s linear forwards;
+}
+@keyframes shoot {0%{transform:translate(0,0) rotate(-45deg); opacity:1;}100%{transform:translate(100vw,50vh) rotate(-45deg); opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- Nebula layers -->
+<div class="nebula-layer"></div>
+
+<img src="avt.jpg" alt="Avatar" class="avatar">
+<h1>Reguls!</h1>
+<p class="slogan">Lười biếng thích ngủ💤Ráng tạo nội dung🐧</p>
+
+<!-- Container mạng xã hội động -->
+<div class="links" id="socialLinks"></div>
+
+<button id="musicBtn">🔊</button>
+<audio id="bgMusic" loop>
+    <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="footer-text">
+    Email: regulsvncontact@gmail.com <br>
+    Cảm ơn bạn đã ghé thăm! ❤️ Hãy follow để nhận thông báo mỗi ngày🎶.
+</div>
+
+<div class="subscribe-popup" id="popup">
+    <span class="close-btn" id="closePopup">&times;</span>
+    <h3>Nhập email của bạn</h3>
+    <input type="email" placeholder="Email của bạn">
+    <button>Gửi</button>
+</div>
+
+<script>
+    // ---------------------- Sao rơi ----------------------
+    for(let i=0;i<120;i++){
+        let star=document.createElement('div');
+        star.classList.add('star');
+        star.style.left=Math.random()*100+'vw';
+        star.style.top=-Math.random()*100+'vh';
+        star.style.width=star.style.height=Math.random()*3+1+'px';
+        star.style.animationDuration=(Math.random()*15+5)+'s';
+        star.style.opacity=Math.random();
+        document.body.appendChild(star);
+    }
+
+    // ---------------------- Sao băng ngẫu nhiên ----------------------
+    function createShootingStar(){
+        let s=document.createElement('div');
+        s.classList.add('shootingStar');
+        s.style.left=Math.random()*80+'vw';
+        s.style.top=Math.random()*50+'vh';
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
+    setInterval(createShootingStar, 3000);
+
+    // ---------------------- Popup email ----------------------
+    const popup=document.getElementById('popup');
+    document.getElementById('subscribeBtn')?.addEventListener('click',()=>{popup.style.display='block';});
+    document.getElementById('closePopup')?.addEventListener('click',()=>{popup.style.display='none';});
+
+    // ---------------------- Nút nhạc ----------------------
+    const musicBtn=document.getElementById('musicBtn');
+    const bgMusic=document.getElementById('bgMusic');
+    let musicPlaying=false;
+    musicBtn.onclick=()=>{
+        if(!musicPlaying){bgMusic.play(); musicPlaying=true; musicBtn.innerText='🔇'; particleEffect();}
+        else{bgMusic.pause(); musicPlaying=false; musicBtn.innerText='🔊';}
+    };
+
+    function particleEffect(){
+        if(!musicPlaying) return;
+        let p=document.createElement('div');
+        p.style.position='fixed';
+        p.style.width=p.style.height='4px';
+        p.style.background='white';
+        p.style.left=Math.random()*100+'vw';
+        p.style.top=Math.random()*100+'vh';
+        p.style.opacity=0.7;
+        p.style.borderRadius='50%';
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),500);
+        setTimeout(particleEffect,100);
+    }
+
+    // ---------------------- Link mạng xã hội động ----------------------
+    const socialMedia = [
+        {name: "YouTube", url: "https://youtube.com/@reguls_001?si=mIDplQlFWMXpUN5M", icon: "fab fa-youtube"},
+        {name: "Instagram", url: "https://www.instagram.com/regulsvn", icon: "fab fa-instagram"},
+        {name: "TikTok", url: "https://www.tiktok.com/@sueei_h258?_t=ZS-8zr38XwqOwr&_r=1", icon: "fab fa-tiktok"},
+        {name: "Facebook", url: "https://www.facebook.com/share/17JicxEp58/", icon: "fab fa-facebook"}
+    ];
+    const container = document.getElementById("socialLinks");
+    socialMedia.forEach(site => {
+        const a = document.createElement("a");
+        a.href = site.url;
+        a.target = "_blank";
+        a.innerHTML = `<i class="${site.icon}"></i> ${site.name}`;
+        container.appendChild(a);
+    });
+</script>
+
+</body>
+</html>
